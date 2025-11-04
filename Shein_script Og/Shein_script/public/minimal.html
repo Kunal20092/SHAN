@@ -1,0 +1,2378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Shein Rewards</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- UI Version: 2.0 - Compact Minimal Design -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* Prevent unwanted text selection while allowing it in inputs */
+        body {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            cursor: default;
+            background: linear-gradient(135deg, #f0f4f8, #e2e8f0);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #333;
+        }
+        
+        input, textarea, [contenteditable] {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+            cursor: text;
+        }
+        
+        button, a, [onclick] {
+            cursor: pointer;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            width: 100%;
+            max-width: 420px;
+            padding: 32px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #f1f5f9;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #8b5cf6, #ec4899);
+        }
+        
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #0f172a;
+            margin-bottom: 6px;
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+        
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 28px;
+            font-size: 15px;
+            font-weight: 400;
+        }
+        
+        .form-group {
+            margin-bottom: 22px;
+            text-align: left;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: #334155;
+            font-size: 15px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.2s ease;
+            background: white;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+            background: white;
+        }
+        
+        button {
+            width: 100%;
+            padding: 14px 20px;
+            background: #8b5cf6;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 8px;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 2px 4px rgba(139, 92, 246, 0.15);
+        }
+        
+        button:hover:not(.copy-btn-inline) {
+            background: #7c3aed;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px rgba(139, 92, 246, 0.2);
+        }
+        
+        button:active:not(.copy-btn-inline) {
+            transform: translateY(0);
+        }
+        
+        button:disabled {
+            background: #c7d2fe;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .secondary-btn {
+            background: #f9fafb;
+            color: #4b5563;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+        
+        .secondary-btn:hover:not(:disabled) {
+            background: #f3f4f6;
+            border-color: #d1d5db;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+        }
+        
+        .secondary-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            background: #e2e8f0 !important;
+            color: #64748b !important;
+        }
+        
+        #resend-timer {
+            margin-left: 4px;
+            font-weight: 600;
+            color: #8b5cf6;
+        }
+        
+        .result {
+            margin-top: 22px;
+            padding: 16px 20px;
+            border-radius: 12px;
+            display: none;
+            font-size: 15px;
+            text-align: left;
+            line-height: 1.6;
+            animation: slideDown 0.3s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .result-icon {
+            display: inline-block;
+            margin-right: 10px;
+            font-size: 18px;
+            vertical-align: middle;
+        }
+        
+        .result-content {
+            display: inline-block;
+            vertical-align: middle;
+            flex: 1;
+        }
+        
+        .success {
+            background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+            color: #166534;
+            border: 1px solid #86efac;
+            box-shadow: 0 4px 6px rgba(34, 197, 94, 0.1);
+        }
+        
+        .error {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+            box-shadow: 0 4px 6px rgba(239, 68, 68, 0.1);
+        }
+        
+        .error-instagram {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            color: #92400e;
+            border: 1px solid #fcd34d;
+            box-shadow: 0 4px 6px rgba(245, 158, 11, 0.1);
+        }
+        
+        .info {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            color: #1e40af;
+            border: 1px solid #93c5fd;
+            box-shadow: 0 4px 6px rgba(59, 130, 246, 0.1);
+        }
+        
+        .error-details {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(153, 27, 27, 0.2);
+            font-size: 14px;
+        }
+        
+        .error-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .error-solution {
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        .error-solution-title {
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #92400e;
+        }
+        
+        .instagram-username {
+            font-weight: 600;
+            color: #dc2626;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 2px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 0 4px;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 25px 0;
+        }
+        
+        .spinner {
+            border: 4px solid rgba(139, 92, 246, 0.2);
+            border-radius: 50%;
+            border-top: 4px solid #8b5cf6;
+            width: 32px;
+            height: 32px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Loading progress enhancement */
+        .loading-progress {
+            font-size: 13px;
+            color: #8b5cf6;
+            font-weight: 500;
+            margin-top: 8px;
+        }
+        
+        .loading-dots::after {
+            content: '';
+            animation: loadingDots 1.5s infinite;
+        }
+        
+        @keyframes loadingDots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .step {
+            margin: 20px 0;
+            padding: 16px 18px;
+            background: #f9fafb;
+            border-radius: 12px;
+            text-align: left;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .step-title {
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 8px;
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .step-title i {
+            color: #8b5cf6;
+        }
+        
+        .step p {
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            color: #94a3b8;
+            font-size: 13px;
+            font-weight: 400;
+        }
+        
+        .footer a {
+            color: #8b5cf6;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-pending {
+            background-color: #f59e0b;
+        }
+        
+        .status-success {
+            background-color: #10b981;
+        }
+        
+        .status-error {
+            background-color: #ef4444;
+        }
+        
+        /* ========================================
+           VOUCHER DISPLAY - MODERN MINIMAL DESIGN v3.0
+           ======================================== */
+        
+        .voucher-card {
+            background: white !important;
+            border: 1px solid #e5e7eb !important;
+            border-radius: 16px !important;
+            padding: 24px !important;
+            margin: 24px 0 !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+            background-image: none !important;
+            background-color: white !important;
+            animation: none !important;
+        }
+        
+        .voucher-row {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 20px !important;
+            background: transparent !important;
+            background-image: none !important;
+        }
+        
+        .voucher-code-container {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 12px !important;
+            background: #f9fafb !important;
+            border: 1px solid #e5e7eb !important;
+            border-radius: 12px !important;
+            padding: 12px 16px !important;
+            background-image: none !important;
+            background-color: #f9fafb !important;
+            transition: border-color 0.2s ease !important;
+        }
+        
+        .voucher-code-container:hover {
+            border-color: #d1d5db !important;
+        }
+        
+        .voucher-code {
+            flex: 1 !important;
+            font-size: 15px !important;
+            font-weight: 600 !important;
+            letter-spacing: 0.5px !important;
+            font-family: 'Space Grotesk', 'SF Mono', monospace !important;
+            color: #111827 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border: none !important;
+            background: transparent !important;
+            background-image: none !important;
+        }
+        
+        .voucher-amount {
+            font-size: 36px !important;
+            font-weight: 700 !important;
+            color: #059669 !important;
+            text-align: center !important;
+            padding: 20px !important;
+            background: #f0fdf4 !important;
+            border-radius: 14px !important;
+            border: 1px solid #bbf7d0 !important;
+            letter-spacing: -0.5px !important;
+            font-family: 'Space Grotesk', sans-serif !important;
+            box-shadow: none !important;
+            line-height: 1.2 !important;
+        }
+        
+        /* Fix any icon/font overlay issues */
+        .voucher-amount::before,
+        .voucher-amount::after {
+            display: none !important;
+            content: none !important;
+        }
+        
+        /* Ensure no icon interference */
+        .voucher-amount i,
+        .voucher-amount .fas,
+        .voucher-amount .fa {
+            display: none !important;
+        }
+        
+        /* Remove any old gradient/voucher styles that might exist */
+        .voucher-card * {
+            background-image: none !important;
+        }
+        
+        /* Force clean minimal styling */
+        #voucher-section .voucher-card,
+        #disconnection-success-section .voucher-card {
+            background-color: white !important;
+            border: 1px solid #e5e7eb !important;
+        }
+        
+        #voucher-section .voucher-code-container,
+        #disconnection-success-section .voucher-code-container {
+            background-color: #f9fafb !important;
+            border: 1px solid #e5e7eb !important;
+        }
+        
+        /* Disconnect button styling - Modern minimal */
+        #disconnect-instagram-btn {
+            border: 1px solid #e5e7eb !important;
+            background: white !important;
+            color: #6b7280 !important;
+            transition: all 0.2s ease !important;
+            margin-top: 16px !important;
+            padding: 12px 20px !important;
+            font-size: 14px !important;
+            font-weight: 500 !important;
+        }
+        
+        #disconnect-instagram-btn:hover {
+            background: #f9fafb !important;
+            border-color: #d1d5db !important;
+            color: #374151 !important;
+            transform: none !important;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+        }
+        
+        #disconnect-instagram-btn i {
+            margin-right: 8px;
+            font-size: 13px;
+        }
+        
+        /* Mobile responsiveness for voucher */
+        @media (max-width: 480px) {
+            .voucher-amount {
+                font-size: 32px !important;
+                padding: 18px !important;
+            }
+            
+            .voucher-code-container {
+                padding: 10px 14px !important;
+            }
+            
+            .voucher-code {
+                font-size: 14px !important;
+            }
+            
+            .copy-btn-inline,
+            #copy-voucher-btn.copy-btn-inline,
+            button.copy-btn-inline {
+                padding: 6px 10px !important;
+                font-size: 11px !important;
+                min-width: 36px !important;
+                max-width: 44px !important;
+                height: 32px !important;
+                width: auto !important;
+            }
+            
+            .copy-btn-inline i {
+                font-size: 11px !important;
+            }
+            
+            .voucher-card {
+                padding: 20px !important;
+            }
+            
+            .voucher-instagram-info {
+                font-size: 12px !important;
+                padding: 8px 10px !important;
+            }
+            
+            /* Better mobile touch targets */
+            button {
+                padding: 16px 20px;
+                font-size: 15px;
+                min-height: 48px;
+            }
+            
+            input, textarea {
+                padding: 16px;
+                font-size: 16px;
+                min-height: 48px;
+            }
+            
+            .container {
+                padding: 28px 20px;
+            }
+            
+            .form-group {
+                margin-bottom: 24px;
+            }
+        }
+        
+        .copy-btn-inline {
+            background: transparent !important;
+            border: 1px solid #d1d5db !important;
+            color: #6b7280 !important;
+            padding: 4px 8px !important;
+            border-radius: 6px !important;
+            cursor: pointer !important;
+            transition: all 0.2s ease !important;
+            font-weight: 500 !important;
+            font-size: 11px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 4px !important;
+            flex-shrink: 0 !important;
+            width: auto !important;
+            min-width: 28px !important;
+            max-width: 36px !important;
+            height: 28px !important;
+            margin: 0 !important;
+            box-shadow: none !important;
+        }
+        
+        .copy-btn-inline i {
+            font-size: 11px !important;
+            margin: 0 !important;
+        }
+        
+        .copy-btn-inline:hover {
+            background: #f9fafb !important;
+            border-color: #9ca3af !important;
+            color: #374151 !important;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+        
+        .copy-btn-inline:active {
+            transform: scale(0.95) !important;
+        }
+        
+        .copy-btn-inline.copied {
+            background: #dcfce7 !important;
+            border-color: #86efac !important;
+            color: #166534 !important;
+            animation: copyPulse 0.3s ease-out !important;
+        }
+        
+        /* Copy tooltip */
+        .copy-tooltip {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-8px);
+            background: #166534;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            white-space: nowrap;
+            pointer-events: none;
+            opacity: 0;
+            animation: tooltipFadeIn 0.2s ease-out forwards;
+            z-index: 1000;
+        }
+        
+        .copy-tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 5px solid transparent;
+            border-top-color: #166534;
+        }
+        
+        @keyframes tooltipFadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-4px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(-8px);
+            }
+        }
+        
+        /* Extra specificity for copy button to override general button styles */
+        #copy-voucher-btn.copy-btn-inline,
+        button.copy-btn-inline,
+        .voucher-code-container .copy-btn-inline {
+            width: auto !important;
+            padding: 4px 8px !important;
+            min-width: 28px !important;
+            max-width: 36px !important;
+            height: 28px !important;
+        }
+        
+        @keyframes copyPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .voucher-instagram-info {
+            margin-top: 16px;
+            padding: 10px 12px;
+            background: #f9fafb;
+            border-radius: 10px;
+            font-size: 13px;
+            color: #6b7280;
+            text-align: center;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .voucher-instagram-info i {
+            color: #8b5cf6;
+            margin-right: 6px;
+        }
+        
+        .voucher-instagram-username {
+            font-weight: 600;
+            color: #111827;
+        }
+        
+        .progress-bar {
+            height: 4px;
+            background: #f1f5f9;
+            border-radius: 2px;
+            margin: 24px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #8b5cf6, #ec4899);
+            border-radius: 2px;
+            width: 33%;
+            transition: width 0.4s ease;
+        }
+        
+        .progress-66 {
+            width: 66%;
+        }
+        
+        .progress-100 {
+            width: 100%;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #0f172a;
+            margin: 24px 0 16px;
+            text-align: left;
+        }
+        
+        .toggle-cookie-input {
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 15px;
+            padding: 12px;
+            width: 100%;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .cookie-input-section {
+            margin-top: 15px;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 13px;
+            font-family: 'SF Mono', 'Monaco', monospace;
+            min-height: 120px;
+            resize: vertical;
+            background: white;
+            transition: border-color 0.2s;
+            line-height: 1.6;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+            background: white;
+        }
+        
+        .help-text {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-top: 8px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Shein Rewards</h1>
+        <p class="subtitle">Create account & connect Instagram for vouchers</p>
+        
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+        
+        <!-- Step 1: Mobile Number -->
+        <div id="mobile-section">
+            <div class="form-group">
+                <label for="mobile-number">
+                    <i class="fas fa-mobile-alt"></i> Mobile Number
+                </label>
+                <input type="tel" id="mobile-number" name="mobile-number" placeholder="Enter your 10-digit mobile number" autocomplete="off" readonly onfocus="this.removeAttribute('readonly')">
+            </div>
+            <button id="start-btn">
+                <i class="fas fa-paper-plane"></i> Get Started
+            </button>
+        </div>
+        
+        <!-- Step 2: Account Process -->
+        <div id="account-section" class="hidden">
+            <div class="section-title">Account Setup</div>
+            
+            <div class="step">
+                <div class="step-title">
+                    <span class="status-indicator status-pending" id="account-status"></span>
+                    Account Status
+                </div>
+                <p id="account-message">Checking if account exists...</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-title">
+                    <span class="status-indicator status-pending" id="otp-status"></span>
+                    Verification Code
+                </div>
+                <p id="otp-message">Sending verification code to your mobile...</p>
+                <div id="otp-phone-display" style="display: none; margin-top: 12px; padding: 12px; background: #f1f5f9; border-radius: 8px; border: 1px solid #e2e8f0;">
+                    <div style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #64748b;">
+                        <i class="fas fa-phone" style="color: #8b5cf6;"></i>
+                        <span>Code sent to: <strong style="color: #1e293b;" id="otp-phone-number">-</strong></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="otp-input-section" class="hidden">
+                <div class="form-group">
+                    <label for="otp">Enter 4-digit code</label>
+                    <input type="text" id="otp" placeholder="1234" maxlength="4" autocomplete="off" autosave="off">
+                </div>
+                <button id="verify-otp-btn">
+                    <i class="fas fa-shield-alt"></i> Verify Code
+                </button>
+                <button id="resend-otp-btn" class="secondary-btn" disabled>
+                    <i class="fas fa-redo"></i> <span id="resend-text">Resend Code</span> <span id="resend-timer" style="display: none;">(30s)</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Step 3: Instagram Connection -->
+        <div id="instagram-section" class="hidden">
+            <div class="section-title">Instagram Connection</div>
+            
+            <div class="step">
+                <div class="step-title">
+                    <i class="fab fa-instagram"></i> Connect for Rewards
+                </div>
+                <p>Connect your Instagram account to receive exclusive vouchers</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="instagram-cookies">Paste your Instagram cookies</label>
+                <textarea id="instagram-cookies" autocomplete="off" placeholder="Paste any of the following formats:
+                
+1. Raw cookie header:
+   sessionid=XXX; csrftoken=XXX; ds_user_id=XXX
+
+2. JSON format:
+   {&quot;sessionid&quot;: &quot;XXX&quot;, &quot;csrftoken&quot;: &quot;XXX&quot;, &quot;ds_user_id&quot;: &quot;XXX&quot;}
+
+3. Multi-line format:
+   sessionid=XXX
+   csrftoken=XXX
+   ds_user_id=XXX
+
+4. Instagram cookie file format:
+   {
+     &quot;accounts&quot;: {
+       &quot;username&quot;: {
+         &quot;cookies&quot;: {
+           &quot;sessionid&quot;: &quot;XXX&quot;,
+           &quot;csrftoken&quot;: &quot;XXX&quot;,
+           &quot;ds_user_id&quot;: &quot;XXX&quot;
+         }
+       }
+     }
+   }
+
+5. Username wrapper format (NEW - auto-detected):
+   &quot;your_username&quot;: {
+     &quot;cookies&quot;: {
+       &quot;sessionid&quot;: &quot;XXX&quot;,
+       &quot;csrftoken&quot;: &quot;XXX&quot;,
+       &quot;ds_user_id&quot;: &quot;XXX&quot;
+     }
+   }
+
+6. Or simply paste the entire instagram_cookies.json file content
+
+Note: All formats are auto-detected. Leading/trailing spaces are automatically removed." style="min-height:200px"></textarea>
+                <p class="help-text">✨ Accepts ALL formats! Required cookies: sessionid, csrftoken, ds_user_id. Paste your cookies in any format - we'll parse it automatically.</p>
+            </div>
+            <button id="connect-instagram-cookies-btn">
+                <i class="fas fa-plug"></i> Connect Instagram
+            </button>
+        </div>
+        
+        <!-- Step 4: Voucher Display -->
+        <div id="voucher-section" class="hidden">
+            <div class="voucher-card">
+                <div class="voucher-row">
+                    <!-- Amount badge at top -->
+                    <div class="voucher-amount" id="voucher-value">-</div>
+                    
+                    <!-- Code container below -->
+                    <div class="voucher-code-container">
+                        <span class="voucher-code" id="voucher-code">-</span>
+                        <button class="copy-btn-inline" id="copy-voucher-btn" title="Copy voucher code">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="voucher-instagram-info" id="voucher-instagram-info" style="display: none;">
+                    <i class="fab fa-instagram"></i> Connected: <span class="voucher-instagram-username" id="voucher-instagram-username"></span>
+                </div>
+            </div>
+            
+            <button type="button" class="secondary-btn" id="disconnect-instagram-btn" style="margin-top: 16px;">
+                <i class="fas fa-unlink"></i> Disconnect Instagram
+            </button>
+        </div>
+        
+        <!-- Step 5: Disconnect Instagram -->
+        <div id="disconnect-section" class="hidden">
+            <div class="section-title">Disconnect Instagram Account</div>
+            
+            <div class="step" style="border-color: #fcd34d; background: #fef3c7;">
+                <div class="step-title" style="color: #92400e;">
+                    <i class="fas fa-info-circle"></i> How It Works
+                </div>
+                <p style="color: #78350f;">
+                    Connect a dummy Instagram account (0 or fewer followers) to replace your current connection. Your original Instagram account will be freed for reuse.
+                </p>
+            </div>
+            
+            <div class="form-group">
+                <label for="dummy-instagram-cookies">
+                    <i class="fas fa-cookie-bite"></i> Dummy Instagram Account Cookies
+                </label>
+                <textarea id="dummy-instagram-cookies" autocomplete="off" placeholder="Paste dummy Instagram cookies in any format:
+
+Raw format: sessionid=XXX; csrftoken=XXX; ds_user_id=XXX
+JSON format: {&quot;sessionid&quot;: &quot;XXX&quot;, ...}
+Multi-line: sessionid=XXX
+           csrftoken=XXX
+           ds_user_id=XXX"></textarea>
+                <p class="help-text">
+                    <i class="fas fa-key"></i> Required: <strong>sessionid</strong>, <strong>csrftoken</strong>, <strong>ds_user_id</strong>. Account should have 0 or fewer followers.
+                </p>
+            </div>
+            
+            <button id="confirm-disconnect-btn">
+                <i class="fas fa-check"></i> Connect Dummy Account
+            </button>
+            
+            <button class="secondary-btn" id="cancel-disconnect-btn" style="margin-top: 10px;">
+                <i class="fas fa-times"></i> Cancel
+            </button>
+        </div>
+        
+        <!-- Step 6: Disconnection Success -->
+        <div id="disconnection-success-section" class="hidden">
+            <div class="section-title">Successfully Disconnected</div>
+            
+            <div class="step" style="border-color: #bbf7d0; background: #f0fdf4;">
+                <div class="step-title" style="color: #166534;">
+                    <i class="fas fa-check-circle"></i> Instagram Disconnected
+                </div>
+                <p style="color: #166534;">
+                    Your Instagram account has been successfully disconnected.<br>
+                    Your original Instagram account is now available for reuse on another Shein account.
+                </p>
+            </div>
+            
+            <div class="voucher-card">
+                <div class="voucher-row">
+                    <!-- Amount badge at top -->
+                    <div class="voucher-amount" id="saved-voucher-value">-</div>
+                    
+                    <!-- Code container below -->
+                    <div class="voucher-code-container">
+                        <span class="voucher-code" id="saved-voucher-code">-</span>
+                        <button class="copy-btn-inline" id="copy-saved-voucher-btn" title="Copy voucher code">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <button id="finish-btn">
+                <i class="fas fa-home"></i> Start Over
+            </button>
+        </div>
+        
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p id="loading-message">Processing<span class="loading-dots"></span></p>
+            <p class="loading-progress" id="loading-progress"></p>
+        </div>
+        
+        <div class="result" id="result"></div>
+        
+        <div class="footer">
+            cooked by <a href="https://x.com/cookedxbt" target="_blank">@cookedxBt</a>
+        </div>
+    </div>
+
+    <script>
+        // Global state
+        let currentState = 'mobile'; // mobile, account, instagram, voucher, disconnect, disconnection-success
+        let accountExists = false;
+        let userProfile = null;
+        let voucherData = null;
+        
+        // DOM Elements
+        const mobileSection = document.getElementById('mobile-section');
+        const accountSection = document.getElementById('account-section');
+        const instagramSection = document.getElementById('instagram-section');
+        const voucherSection = document.getElementById('voucher-section');
+        const disconnectSection = document.getElementById('disconnect-section');
+        const disconnectionSuccessSection = document.getElementById('disconnection-success-section');
+        const progressBar = document.getElementById('progress');
+        
+        // Update progress bar
+        function updateProgress() {
+            switch(currentState) {
+                case 'mobile':
+                    progressBar.className = 'progress';
+                    break;
+                case 'account':
+                    progressBar.className = 'progress progress-66';
+                    break;
+                case 'instagram':
+                case 'voucher':
+                case 'disconnect':
+                case 'disconnection-success':
+                    progressBar.className = 'progress progress-100';
+                    break;
+            }
+        }
+        
+        // Show/hide sections
+        function showSection(section) {
+            console.log('Showing section:', section);
+            // Hide all sections
+            mobileSection.classList.add('hidden');
+            accountSection.classList.add('hidden');
+            instagramSection.classList.add('hidden');
+            voucherSection.classList.add('hidden');
+            disconnectSection.classList.add('hidden');
+            disconnectionSuccessSection.classList.add('hidden');
+            
+            // Show requested section
+            if (section === 'mobile') {
+                mobileSection.classList.remove('hidden');
+            } else if (section === 'account') {
+                accountSection.classList.remove('hidden');
+            } else if (section === 'instagram') {
+                instagramSection.classList.remove('hidden');
+                // Re-initialize Instagram cookie connection button when section is shown
+                setTimeout(() => {
+                    setupInstagramCookieConnection();
+                }, 100);
+            } else if (section === 'voucher') {
+                voucherSection.classList.remove('hidden');
+            } else if (section === 'disconnect') {
+                console.log('Removing hidden class from disconnect section');
+                disconnectSection.classList.remove('hidden');
+                // Clear any previous values
+                document.getElementById('dummy-instagram-cookies').value = '';
+            } else if (section === 'disconnection-success') {
+                disconnectionSuccessSection.classList.remove('hidden');
+            }
+            
+            currentState = section;
+            updateProgress();
+        }
+        
+        // Show loading indicator
+        function showLoading(show, message = 'Processing...') {
+            const loadingEl = document.getElementById('loading');
+            const loadingMsg = document.getElementById('loading-message');
+            const loadingProgress = document.getElementById('loading-progress');
+            
+            loadingEl.style.display = show ? 'block' : 'none';
+            
+            if (show) {
+                // Add dots animation by wrapping message
+                const parts = message.split('...');
+                if (parts.length > 1) {
+                    loadingMsg.innerHTML = parts[0] + '<span class="loading-dots"></span>';
+                } else {
+                    loadingMsg.innerHTML = message + '<span class="loading-dots"></span>';
+                }
+            } else {
+                loadingMsg.textContent = message;
+                loadingProgress.textContent = '';
+            }
+        }
+        
+        // Show result message with enhanced formatting
+        function showResult(message, type, details = null) {
+            const resultElement = document.getElementById('result');
+            
+            // Parse error messages for better display
+            let formattedMessage = message;
+            let errorType = type;
+            let errorDetails = details;
+            
+            // Handle Instagram connection errors specifically
+            if (type === 'error' && message) {
+                const messageLower = message.toLowerCase();
+                
+                // Check for Instagram already connected error
+                if (messageLower.includes('instagram account') && messageLower.includes('already connected')) {
+                    errorType = 'error-instagram';
+                    
+                    // Extract Instagram username from error message
+                    const usernameMatch = message.match(/@([a-zA-Z0-9._]+)/);
+                    const username = usernameMatch ? usernameMatch[1] : null;
+                    
+                    formattedMessage = `
+                        <div class="error-title">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Instagram Account Already Connected
+                        </div>
+                        <div class="result-content">
+                            ${username ? 
+                                `The Instagram account <span class="instagram-username">@${username}</span> is already connected to a different Shein account.` :
+                                'This Instagram account is already connected to a different Shein account.'
+                            }
+                            <div class="error-solution">
+                                <div class="error-solution-title">💡 What you can do:</div>
+                                <ul style="margin: 6px 0 0 20px; padding: 0;">
+                                    <li>Use a different Instagram account</li>
+                                    <li>Disconnect the account from the other Shein account first</li>
+                                    <li>Check if you're using the correct Instagram account</li>
+                                </ul>
+                            </div>
+                        </div>
+                    `;
+                }
+                // Check for other Instagram-related errors
+                else if (messageLower.includes('instagram') || messageLower.includes('instagram account')) {
+                    errorType = 'error-instagram';
+                    
+                    formattedMessage = `
+                        <div class="error-title">
+                            <i class="fab fa-instagram"></i>
+                            Instagram Connection Error
+                        </div>
+                        <div class="result-content">
+                            ${message}
+                        </div>
+                    `;
+                }
+                // General error formatting
+                else {
+                    formattedMessage = `
+                        <div class="error-title">
+                            <i class="fas fa-exclamation-circle"></i>
+                            Error
+                        </div>
+                        <div class="result-content">
+                            ${message}
+                        </div>
+                    `;
+                }
+            }
+            // Success messages
+            else if (type === 'success') {
+                formattedMessage = `
+                    <div class="error-title" style="color: #166534;">
+                        <i class="fas fa-check-circle"></i>
+                        Success
+                    </div>
+                    <div class="result-content" style="color: #166534;">
+                        ${message}
+                    </div>
+                `;
+            }
+            // Info messages
+            else if (type === 'info') {
+                formattedMessage = `
+                    <div class="error-title" style="color: #1e40af;">
+                        <i class="fas fa-info-circle"></i>
+                        Information
+                    </div>
+                    <div class="result-content" style="color: #1e40af;">
+                        ${message}
+                    </div>
+                `;
+            }
+            
+            resultElement.innerHTML = formattedMessage;
+            resultElement.className = 'result ' + errorType;
+            resultElement.style.display = 'block';
+            
+            // Hide result after longer time for errors (8 seconds) vs success (5 seconds)
+            const hideDelay = type === 'error' ? 8000 : 5000;
+            setTimeout(() => {
+                resultElement.style.display = 'none';
+            }, hideDelay);
+        }
+        
+        // Store mobile number globally
+        let currentMobileNumber = '';
+        
+        // Start process with mobile number
+        document.getElementById('start-btn').addEventListener('click', async () => {
+            const mobileNumber = document.getElementById('mobile-number').value;
+            
+            if (!mobileNumber || mobileNumber.length !== 10 || !/^\d+$/.test(mobileNumber)) {
+                showResult('Please enter a valid 10-digit mobile number', 'error');
+                return;
+            }
+            
+            // Store mobile number for OTP display
+            currentMobileNumber = mobileNumber;
+            
+            showLoading(true, 'Checking account status');
+            
+            try {
+                const response = await fetch('/check_account', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ mobile_number: mobileNumber })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    accountExists = data.exists;
+                    document.getElementById('account-message').textContent = 
+                        accountExists ? 'Account exists. Sending login code...' : 'New account. Sending signup code...';
+                    document.getElementById('account-status').className = 'status-indicator status-success';
+                    
+                    // For both existing and new accounts, we need to send OTP
+                    // Send OTP for login or signup
+                    showLoading(true, 'Sending verification code');
+                    await sendOTP(accountExists ? 'login' : 'signup');
+                } else {
+                    showResult(data.error || 'Failed to check account status', 'error');
+                }
+            } catch (error) {
+                showResult('Network error. Please try again.', 'error');
+            } finally {
+                showLoading(false);
+            }
+        });
+        
+        // Resend OTP cooldown timer
+        let resendCooldownInterval = null;
+        let resendCooldownSeconds = 0;
+        
+        function startResendCooldown(seconds = 30) {
+            const resendBtn = document.getElementById('resend-otp-btn');
+            const resendText = document.getElementById('resend-text');
+            const resendTimer = document.getElementById('resend-timer');
+            
+            // Clear any existing timer
+            if (resendCooldownInterval) {
+                clearInterval(resendCooldownInterval);
+            }
+            
+            resendCooldownSeconds = seconds;
+            resendBtn.disabled = true;
+            resendTimer.style.display = 'inline';
+            
+            // Update timer display
+            resendTimer.textContent = `(${resendCooldownSeconds}s)`;
+            
+            // Start countdown
+            resendCooldownInterval = setInterval(() => {
+                resendCooldownSeconds--;
+                resendTimer.textContent = `(${resendCooldownSeconds}s)`;
+                
+                if (resendCooldownSeconds <= 0) {
+                    clearInterval(resendCooldownInterval);
+                    resendCooldownInterval = null;
+                    resendBtn.disabled = false;
+                    resendTimer.style.display = 'none';
+                }
+            }, 1000);
+        }
+        
+        // Format phone number for display (e.g., 9876543210 -> +91 98765 43210)
+        function formatPhoneNumber(number) {
+            if (!number || number.length !== 10) return number;
+            return `+91 ${number.substring(0, 5)} ${number.substring(5)}`;
+        }
+        
+        // Send OTP
+        async function sendOTP(action) {
+            try {
+                const response = await fetch('/send_otp', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ action: action })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    document.getElementById('otp-message').textContent = data.message;
+                    document.getElementById('otp-status').className = 'status-indicator status-success';
+                    document.getElementById('otp-input-section').classList.remove('hidden');
+                    
+                    // Show phone number
+                    if (currentMobileNumber) {
+                        document.getElementById('otp-phone-number').textContent = formatPhoneNumber(currentMobileNumber);
+                        document.getElementById('otp-phone-display').style.display = 'block';
+                    }
+                    
+                    // Start resend cooldown
+                    startResendCooldown(30);
+                    
+                    showSection('account');
+                    
+                    // Auto-focus OTP input
+                    setTimeout(() => {
+                        const otpInput = document.getElementById('otp');
+                        if (otpInput) {
+                            otpInput.focus();
+                        }
+                    }, 300);
+                } else {
+                    document.getElementById('otp-status').className = 'status-indicator status-error';
+                    document.getElementById('otp-message').textContent = data.error || 'Failed to send code';
+                    showResult(data.error || 'Failed to send code', 'error');
+                }
+            } catch (error) {
+                document.getElementById('otp-status').className = 'status-indicator status-error';
+                document.getElementById('otp-message').textContent = 'Network error. Please try again.';
+                showResult('Network error. Please try again.', 'error');
+            } finally {
+                showLoading(false);
+            }
+        }
+        
+        // Verify OTP
+        document.getElementById('verify-otp-btn').addEventListener('click', async () => {
+            const otp = document.getElementById('otp').value;
+            
+            if (!otp || otp.length !== 4 || !/^\d+$/.test(otp)) {
+                showResult('Please enter a valid 4-digit code', 'error');
+                return;
+            }
+            
+            showLoading(true, 'Verifying code');
+            
+            try {
+                const action = accountExists ? 'login' : 'signup';
+                
+                const response = await fetch('/verify_otp', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ 
+                        otp: otp,
+                        action: action
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    showResult(data.message, 'success');
+                    
+                    // NEW: For login, check if Instagram is already connected
+                    if (action === 'login' && data.has_instagram === true) {
+                        // Instagram already connected - show voucher directly
+                        console.log('✅ Instagram already connected to this account');
+                        console.log('Profile data:', data);
+                        
+                        setTimeout(() => {
+                            // Extract voucher code (handle multiple possible locations)
+                            const voucherCode = data.voucher_code || 
+                                             (data.voucher_data && data.voucher_data.voucher_code) ||
+                                             (data.user_data && data.user_data.voucher_data && data.user_data.voucher_data.voucher_code) ||
+                                             null;
+                            
+                            // Extract voucher amount (handle multiple possible locations)
+                            const voucherAmountValue = data.voucher_amount || 
+                                                     (data.voucher_data && data.voucher_data.voucher_amount) ||
+                                                     (data.user_data && data.user_data.voucher_data && data.user_data.voucher_data.voucher_amount) ||
+                                                     null;
+                            const voucherAmount = voucherAmountValue ? `₹${voucherAmountValue}` : null;
+                            
+                            // Extract Instagram username (handle multiple possible locations)
+                            const instagramUsername = data.instagram_username || 
+                                                    (data.instagram_data && data.instagram_data.username) ||
+                                                    (data.user_data && data.user_data.instagram_data && data.user_data.instagram_data.username) ||
+                                                    null;
+                            
+                            console.log('Extracted values:', {
+                                voucherCode,
+                                voucherAmount: voucherAmountValue,
+                                instagramUsername
+                            });
+                            
+                            // Store voucher data for disconnect functionality
+                            voucherData = data.voucher_data || 
+                                        (data.user_data && data.user_data.voucher_data) ||
+                                        {
+                                            voucher_code: voucherCode,
+                                            voucher_amount: voucherAmountValue,
+                                            amount: voucherAmountValue
+                                        };
+                            
+                            showVoucher(voucherCode, voucherAmount, instagramUsername);
+                        }, 1500);
+                    } else {
+                        // For signup OR login without Instagram - proceed to Instagram connection
+                        console.log('ℹ️  No Instagram connected. Proceeding to connection flow.');
+                        setTimeout(() => {
+                            showSection('instagram');
+                            // Auto-focus Instagram cookies textarea
+                            setTimeout(() => {
+                                const cookiesInput = document.getElementById('instagram-cookies');
+                                if (cookiesInput) {
+                                    cookiesInput.focus();
+                                }
+                            }, 300);
+                        }, 1500);
+                    }
+                } else {
+                    showResult(data.error || 'Failed to verify code', 'error');
+                }
+            } catch (error) {
+                showResult('Network error. Please try again.', 'error');
+            } finally {
+                showLoading(false);
+            }
+        });
+        
+        // Resend OTP
+        document.getElementById('resend-otp-btn').addEventListener('click', async () => {
+            // Check if cooldown is active
+            if (resendCooldownSeconds > 0) {
+                return;
+            }
+            
+            showLoading(true, 'Resending code');
+            const action = accountExists ? 'login' : 'signup';
+            await sendOTP(action);
+        });
+        
+        // Instagram connection
+        const instagramAutoConnectBtn = document.getElementById('instagram-auto-connect-btn');
+        if (instagramAutoConnectBtn) {
+            instagramAutoConnectBtn.addEventListener('click', async () => {
+            showLoading(true, 'Connecting...');
+            
+            try {
+                const response = await fetch('/auto_connect_instagram', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    showResult(data.message, 'success');
+                    // Store voucher data
+                    voucherData = data.voucher;
+                    const instagramUsername = data.instagram_username || (data.user_data && data.user_data.username) || null;
+                    setTimeout(() => {
+                        if (data.voucher && data.voucher.voucher_code) {
+                            const amount = data.voucher.voucher_amount || data.voucher.amount;
+                            const amountText = amount ? `₹${amount}` : 'Voucher';
+                            showVoucher(data.voucher.voucher_code, amountText, instagramUsername);
+                        } else if (data.coupon_code && data.coupon_code !== 'N/A') {
+                            const amount = data.amount && data.amount !== 'N/A' ? data.amount : null;
+                            const amountText = amount ? `₹${amount}` : '';
+                            showVoucher(data.coupon_code, amountText, instagramUsername);
+                        } else {
+                            // Even if no voucher, show success if connection was successful
+                            showVoucher(null, null, instagramUsername);
+                        }
+                    }, 1500);
+                } else {
+                    // Handle error response - extract from different possible locations
+                    let errorMessage = (
+                        data.error || 
+                        data.message || 
+                        (data.error_json && (data.error_json.detail || data.error_json.message)) ||
+                        'Failed to connect Instagram'
+                    );
+                    
+                    if (typeof errorMessage === 'object') {
+                        errorMessage = errorMessage.detail || errorMessage.message || JSON.stringify(errorMessage);
+                    }
+                    
+                    showResult(errorMessage, 'error');
+                    // Show manual option if auto fails
+                    document.getElementById('instagram-oauth-btn').classList.remove('hidden');
+                }
+            } catch (error) {
+                showResult('Network error. Please try again.', 'error');
+                // Show manual option if auto fails
+                document.getElementById('instagram-oauth-btn').classList.remove('hidden');
+            } finally {
+                showLoading(false);
+            }
+        });
+        }
+        
+        // Instagram OAuth (Manual)
+        const instagramOauthBtn = document.getElementById('instagram-oauth-btn');
+        if (instagramOauthBtn) {
+            instagramOauthBtn.addEventListener('click', async () => {
+            try {
+                const response = await fetch('/instagram_oauth_url');
+                const data = await response.json();
+                
+                if (response.ok) {
+                    // Open Instagram OAuth URL in new tab
+                    window.open(data.auth_url, '_blank');
+                    document.getElementById('instagram-code-section').classList.remove('hidden');
+                    showResult('Instagram page opened. Paste the code below.', 'success');
+                } else {
+                    showResult('Failed to get authorization URL', 'error');
+                }
+            } catch (error) {
+                showResult('Network error. Please try again.', 'error');
+            }
+        });
+        }
+        
+        // Instagram OAuth
+        const instagramAutoOauthBtn = document.getElementById('instagram-auto-oauth-btn');
+        if (instagramAutoOauthBtn) {
+            instagramAutoOauthBtn.addEventListener('click', async () => {
+            showLoading(true, 'Connecting Instagram...');
+            
+            try {
+                const response = await fetch('/auto_instagram_oauth', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    showResult(data.message, 'success');
+                    // Store voucher data
+                    voucherData = data.voucher;
+                    const instagramUsername = data.instagram_username || (data.user_data && data.user_data.username) || null;
+                    setTimeout(() => {
+                        if (data.voucher && data.voucher.voucher_code) {
+                            const amount = data.voucher.voucher_amount || data.voucher.amount;
+                            const amountText = amount ? `₹${amount}` : 'Voucher';
+                            showVoucher(data.voucher.voucher_code, amountText, instagramUsername);
+                        } else if (data.coupon_code && data.coupon_code !== 'N/A') {
+                            const amount = data.amount && data.amount !== 'N/A' ? data.amount : null;
+                            const amountText = amount ? `₹${amount}` : '';
+                            showVoucher(data.coupon_code, amountText, instagramUsername);
+                        } else {
+                            showVoucher(null, null, instagramUsername);
+                        }
+                    }, 1500);
+                } else {
+                    // Extract error message from different possible locations
+                    let errorMessage = (
+                        data.error || 
+                        data.message || 
+                        (data.error_json && (data.error_json.detail || data.error_json.message)) ||
+                        (data.error_details && Array.isArray(data.error_details) ? data.error_details.join(' ') : data.error_details) ||
+                        'Failed to connect Instagram'
+                    );
+                    
+                    // Clean up error message
+                    if (typeof errorMessage === 'object') {
+                        errorMessage = errorMessage.detail || errorMessage.message || JSON.stringify(errorMessage);
+                    }
+                    
+                    console.error('Connection failed:', errorMessage);
+                    showResult(errorMessage, 'error');
+                }
+            } catch (error) {
+                showResult('Network error. Please try again.', 'error');
+            } finally {
+                showLoading(false);
+            }
+        });
+        
+        // Connect Instagram with code (extract from URL)
+        const connectInstagramCodeBtn = document.getElementById('connect-instagram-code-btn');
+        if (connectInstagramCodeBtn) {
+            connectInstagramCodeBtn.addEventListener('click', async () => {
+            const urlInput = document.getElementById('instagram-code').value.trim();
+            
+            if (!urlInput) {
+                showResult('Please paste the redirect URL', 'error');
+                return;
+            }
+            
+            // Extract code from URL
+            let code = null;
+            try {
+                const url = new URL(urlInput);
+                code = url.searchParams.get('code');
+            } catch {
+                // Maybe they pasted just the code
+                if (urlInput.startsWith('AQ') && urlInput.length > 50) {
+                    code = urlInput;
+                }
+            }
+            
+            if (!code) {
+                showResult('Could not extract code from URL. Please paste the full redirect URL.', 'error');
+                return;
+            }
+            
+            showLoading(true, 'Connecting Instagram...');
+            
+            try {
+                const response = await fetch('/connect_instagram', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ 
+                        method: 'oauth',
+                        code: code
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    showResult(data.message, 'success');
+                    // Store voucher data
+                    voucherData = data.voucher;
+                    const instagramUsername = data.instagram_username || (data.user_data && data.user_data.username) || null;
+                    setTimeout(() => {
+                        if (data.voucher && data.voucher.voucher_code) {
+                            const amount = data.voucher.voucher_amount || data.voucher.amount;
+                            const amountText = amount ? `₹${amount}` : 'Voucher';
+                            showVoucher(data.voucher.voucher_code, amountText, instagramUsername);
+                        } else if (data.coupon_code && data.coupon_code !== 'N/A') {
+                            const amount = data.amount && data.amount !== 'N/A' ? data.amount : null;
+                            const amountText = amount ? `₹${amount}` : '';
+                            showVoucher(data.coupon_code, amountText, instagramUsername);
+                        } else {
+                            showVoucher(null, null, instagramUsername);
+                        }
+                    }, 1500);
+                } else {
+                    // Extract error message from different possible locations
+                    let errorMessage = (
+                        data.error || 
+                        data.message || 
+                        (data.error_json && (data.error_json.detail || data.error_json.message)) ||
+                        (data.error_details && Array.isArray(data.error_details) ? data.error_details.join(' ') : data.error_details) ||
+                        'Failed to connect Instagram'
+                    );
+                    
+                    // Clean up error message
+                    if (typeof errorMessage === 'object') {
+                        errorMessage = errorMessage.detail || errorMessage.message || JSON.stringify(errorMessage);
+                    }
+                    
+                    console.error('Connection failed:', errorMessage);
+                    showResult(errorMessage, 'error');
+                }
+            } catch (error) {
+                showResult('Network error. Please try again.', 'error');
+            } finally {
+                showLoading(false);
+            }
+        });
+        }
+        }
+        
+        // Toggle manual cookie input (if button exists)
+        const useCookiesManualBtn = document.getElementById('use-cookies-manual-btn');
+        if (useCookiesManualBtn) {
+            useCookiesManualBtn.addEventListener('click', function() {
+                const manualSection = document.getElementById('manual-cookie-section');
+                if (manualSection && manualSection.classList.contains('hidden')) {
+                    manualSection.classList.remove('hidden');
+                    this.innerHTML = '<span>Hide Manual Cookie Input</span>';
+                } else if (manualSection) {
+                    manualSection.classList.add('hidden');
+                    this.innerHTML = '<span>Enter Instagram Cookies Manually</span>';
+                }
+            });
+        }
+        
+        // Connect Instagram with cookies - Single event listener
+        function setupInstagramCookieConnection() {
+            const connectButton = document.getElementById('connect-instagram-cookies-btn');
+            if (!connectButton) {
+                console.error('Connect Instagram button not found');
+                return;
+            }
+            
+            // Remove any existing listeners by cloning and replacing
+            const newButton = connectButton.cloneNode(true);
+            connectButton.parentNode.replaceChild(newButton, connectButton);
+            
+            newButton.addEventListener('click', async function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                console.log('Instagram cookie connection button clicked');
+                const cookies = document.getElementById('instagram-cookies').value.trim();
+                
+                if (!cookies) {
+                    showResult('Please enter your Instagram cookies', 'error');
+                    return;
+                }
+                
+                console.log('Sending cookies to backend...');
+                showLoading(true, 'Connecting Instagram with cookies');
+                
+                // Include mobile number if available (in case session expired)
+                const requestBody = { 
+                    method: 'cookies',
+                    cookies: cookies
+                };
+                
+                // Include mobile number if we have it stored, or try to get it from the input field
+                let mobileNum = currentMobileNumber;
+                if (!mobileNum) {
+                    const mobileInput = document.getElementById('mobile-number');
+                    if (mobileInput && mobileInput.value && mobileInput.value.length === 10) {
+                        mobileNum = mobileInput.value;
+                    }
+                }
+                
+                if (mobileNum) {
+                    requestBody.mobile_number = mobileNum;
+                    console.log('Including mobile number in request:', mobileNum);
+                } else {
+                    showResult('Please enter your mobile number first and complete the account verification process before connecting Instagram.', 'error');
+                    showLoading(false);
+                    return;
+                }
+                
+                try {
+                    const response = await fetch('/connect_instagram', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(requestBody)
+                    });
+                    
+                    console.log('Response status:', response.status);
+                    let data;
+                    try {
+                        data = await response.json();
+                        console.log('Response data:', data);
+                    } catch (parseError) {
+                        console.error('Error parsing response:', parseError);
+                        showResult('Invalid response from server. Please check console.', 'error');
+                        showLoading(false);
+                        return;
+                    }
+                    
+                    if (response.ok && data.success) {
+                        console.log('Instagram connected successfully');
+                        showResult(data.message || 'Instagram connected successfully!', 'success');
+                        // Store voucher data
+                        voucherData = data.voucher || data.voucher_data;
+                        const instagramUsername = data.instagram_username || (data.user_data && data.user_data.username) || null;
+                        
+                        setTimeout(() => {
+                            if (data.voucher && data.voucher.voucher_code) {
+                                const amount = data.voucher.voucher_amount || data.voucher.amount;
+                                const amountText = amount ? `₹${amount}` : 'Voucher';
+                                showVoucher(data.voucher.voucher_code, amountText, instagramUsername);
+                            } else if (data.coupon_code && data.coupon_code !== 'N/A') {
+                                const amount = data.amount && data.amount !== 'N/A' ? data.amount : null;
+                                const amountText = amount ? `₹${amount}` : '';
+                                showVoucher(data.coupon_code, amountText, instagramUsername);
+                            } else {
+                                // Even if no voucher, show success if connection was successful
+                                showVoucher(null, null, instagramUsername);
+                            }
+                        }, 1500);
+                    } else {
+                        // Extract error message from different possible locations
+                        let errorMessage = (
+                            data.error || 
+                            data.message || 
+                            (data.error_json && (data.error_json.detail || data.error_json.message)) ||
+                            (data.error_details && Array.isArray(data.error_details) ? data.error_details.join(' ') : data.error_details) ||
+                            'Failed to connect Instagram'
+                        );
+                        
+                        // Clean up error message
+                        if (typeof errorMessage === 'object') {
+                            errorMessage = errorMessage.detail || errorMessage.message || JSON.stringify(errorMessage);
+                        }
+                        
+                        console.error('Connection failed:', errorMessage);
+                        showResult(errorMessage, 'error');
+                    }
+                } catch (error) {
+                    console.error('Network error:', error);
+                    showResult('Network error: ' + error.message + '. Please check console for details.', 'error');
+                } finally {
+                    showLoading(false);
+                }
+            });
+        }
+        
+        // Show voucher section with compact display
+        function showVoucher(code = null, value = null, instagramUsername = null) {
+            console.log('🎫 showVoucher called:', { code, value, instagramUsername });
+            
+            const voucherCodeEl = document.getElementById('voucher-code');
+            const voucherValueEl = document.getElementById('voucher-value');
+            const instagramInfoEl = document.getElementById('voucher-instagram-info');
+            const instagramUsernameEl = document.getElementById('voucher-instagram-username');
+            const voucherCard = document.querySelector('#voucher-section .voucher-card');
+            const voucherCodeContainer = document.querySelector('#voucher-section .voucher-code-container');
+            
+            console.log('📦 Voucher elements found:', {
+                voucherCard: !!voucherCard,
+                voucherCodeContainer: !!voucherCodeContainer,
+                voucherCodeEl: !!voucherCodeEl,
+                voucherValueEl: !!voucherValueEl
+            });
+            
+            // Force remove any gradient or old styles - Apply minimal design
+            if (voucherCard) {
+                console.log('🎨 Applying minimal styles to voucher card...');
+                voucherCard.style.background = 'white';
+                voucherCard.style.backgroundImage = 'none';
+                voucherCard.style.border = '1px solid #e5e7eb';
+                voucherCard.style.borderRadius = '16px';
+                voucherCard.style.padding = '24px';
+                voucherCard.style.boxShadow = '0 1px 3px rgba(0, 0, 0, 0.05)';
+                voucherCard.classList.remove('gradient', 'voucher-success', 'animated', 'shimmer', 'bounce');
+                console.log('✅ Voucher card minimal styles applied');
+            }
+            
+            if (voucherCodeContainer) {
+                console.log('🎨 Applying minimal styles to code container...');
+                voucherCodeContainer.style.background = '#f9fafb';
+                voucherCodeContainer.style.backgroundImage = 'none';
+                voucherCodeContainer.style.backgroundColor = '#f9fafb';
+                voucherCodeContainer.style.border = '1px solid #e5e7eb';
+                voucherCodeContainer.style.borderRadius = '12px';
+                console.log('✅ Code container minimal styles applied');
+            }
+            
+            // Set voucher code (must be valid and not empty)
+            if (code && code !== 'null' && code !== 'undefined' && code.toString().trim() !== '' && code !== null) {
+                voucherCodeEl.textContent = code.toString().trim();
+                console.log('✅ Voucher code set:', code.toString().trim());
+            } else {
+                voucherCodeEl.textContent = 'No voucher';
+                console.log('⚠️ No voucher code provided or invalid:', code);
+            }
+            
+            // Set voucher amount (handle ₹ symbol and numbers)
+            if (value && value !== 'null' && value !== 'undefined' && value !== null) {
+                let cleanValue = value.toString().trim();
+                // Remove " OFF" suffix if present
+                cleanValue = cleanValue.replace(/\s+OFF\s*$/i, '');
+                
+                // If it already has ₹, keep it; otherwise add ₹
+                if (!cleanValue.startsWith('₹')) {
+                    // Extract number from string
+                    const numberMatch = cleanValue.match(/(\d+)/);
+                    if (numberMatch) {
+                        cleanValue = '₹' + numberMatch[1];
+                    } else if (!isNaN(parseFloat(cleanValue))) {
+                        cleanValue = '₹' + parseFloat(cleanValue);
+                    }
+                }
+                
+                voucherValueEl.textContent = cleanValue;
+                voucherValueEl.innerHTML = cleanValue;
+                console.log('✅ Voucher amount set:', cleanValue);
+            } else {
+                voucherValueEl.textContent = '';
+                voucherValueEl.innerHTML = '';
+                console.log('⚠️ No voucher amount provided:', value);
+            }
+            
+            // Show Instagram username (handle @ prefix)
+            if (instagramUsername && 
+                instagramUsername !== 'unknown' && 
+                instagramUsername !== 'null' && 
+                instagramUsername !== null &&
+                instagramUsername.toString().trim() !== '') {
+                const usernameText = instagramUsername.toString().trim();
+                const displayText = usernameText.startsWith('@') ? usernameText : '@' + usernameText;
+                instagramUsernameEl.textContent = displayText;
+                instagramInfoEl.style.display = 'block';
+                console.log('✅ Instagram username displayed:', displayText);
+            } else {
+                instagramInfoEl.style.display = 'none';
+                console.log('⚠️ No Instagram username to display:', instagramUsername);
+            }
+            
+            showSection('voucher');
+            console.log('✅ Voucher section shown');
+            
+            // Double-check styles after showing section - Ensure minimal design
+            setTimeout(() => {
+                if (voucherCard) {
+                    voucherCard.style.background = 'white';
+                    voucherCard.style.backgroundImage = 'none';
+                    voucherCard.style.backgroundColor = 'white';
+                    voucherCard.style.border = '1px solid #e5e7eb';
+                    voucherCard.style.borderRadius = '16px';
+                    voucherCard.style.padding = '24px';
+                    voucherCard.style.boxShadow = '0 1px 3px rgba(0, 0, 0, 0.05)';
+                    console.log('✅ Voucher minimal styles re-confirmed after timeout');
+                }
+                if (voucherCodeContainer) {
+                    voucherCodeContainer.style.background = '#f9fafb';
+                    voucherCodeContainer.style.backgroundColor = '#f9fafb';
+                    voucherCodeContainer.style.border = '1px solid #e5e7eb';
+                }
+            }, 100);
+        }
+        
+        // Copy voucher code with enhanced feedback - use event delegation to ensure it works
+        document.addEventListener('click', function(e) {
+            // Handle main voucher copy button
+            const copyBtn = e.target.closest('#copy-voucher-btn');
+            // Handle saved voucher copy button (disconnection success section)
+            const savedCopyBtn = e.target.closest('#copy-saved-voucher-btn');
+            const activeCopyBtn = copyBtn || savedCopyBtn;
+            
+            if (activeCopyBtn) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                // Determine which code element to use
+                let codeEl;
+                if (copyBtn) {
+                    codeEl = document.getElementById('voucher-code');
+                } else if (savedCopyBtn) {
+                    codeEl = document.getElementById('saved-voucher-code');
+                }
+                
+                const code = codeEl ? codeEl.textContent.trim() : '';
+                
+                // Don't copy if it's invalid
+                if (!code || code === '-' || code === 'No voucher' || code === 'Connected') {
+                    showResult('No voucher code available to copy', 'info');
+                    return;
+                }
+                
+                // Try modern clipboard API first
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(code).then(() => {
+                        // Show tooltip
+                        showCopyTooltip(activeCopyBtn);
+                        
+                        const originalHTML = activeCopyBtn.innerHTML;
+                        activeCopyBtn.innerHTML = '<i class="fas fa-check"></i>';
+                        activeCopyBtn.classList.add('copied');
+                        
+                        setTimeout(() => {
+                            activeCopyBtn.innerHTML = originalHTML;
+                            activeCopyBtn.classList.remove('copied');
+                        }, 2000);
+                        
+                        showResult('Voucher code copied to clipboard!', 'success');
+                    }).catch(err => {
+                        console.error('Failed to copy:', err);
+                        // Fallback to old method
+                        fallbackCopyText(code, activeCopyBtn);
+                    });
+                } else {
+                    // Fallback for browsers without clipboard API
+                    fallbackCopyText(code, activeCopyBtn);
+                }
+            }
+        });
+        
+        // Show copy tooltip
+        function showCopyTooltip(button) {
+            // Remove any existing tooltips
+            const existingTooltip = button.querySelector('.copy-tooltip');
+            if (existingTooltip) {
+                existingTooltip.remove();
+            }
+            
+            // Create tooltip
+            const tooltip = document.createElement('div');
+            tooltip.className = 'copy-tooltip';
+            tooltip.textContent = 'Copied!';
+            
+            // Position relative to button
+            button.style.position = 'relative';
+            button.appendChild(tooltip);
+            
+            // Remove after 2 seconds
+            setTimeout(() => {
+                tooltip.remove();
+            }, 2000);
+        }
+        
+        // Fallback copy method for older browsers
+        function fallbackCopyText(text, button) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-999999px';
+            textArea.style.top = '-999999px';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    // Show tooltip
+                    showCopyTooltip(button);
+                    
+                    const originalHTML = button.innerHTML;
+                    button.innerHTML = '<i class="fas fa-check"></i>';
+                    button.classList.add('copied');
+                    
+                    setTimeout(() => {
+                        button.innerHTML = originalHTML;
+                        button.classList.remove('copied');
+                    }, 2000);
+                    
+                    showResult('Voucher code copied to clipboard!', 'success');
+                } else {
+                    showResult('Failed to copy. Please copy manually: ' + text, 'error');
+                }
+            } catch (err) {
+                console.error('Fallback copy failed:', err);
+                showResult('Failed to copy. Please copy manually: ' + text, 'error');
+            } finally {
+                document.body.removeChild(textArea);
+            }
+        }
+        
+        // Disconnect Instagram - handled by event delegation in setupDisconnectButton()
+        
+        // Confirm disconnection - Use same cookie connection method (replaces old Instagram)
+        const confirmDisconnectBtn = document.getElementById('confirm-disconnect-btn');
+        if (!confirmDisconnectBtn) {
+            console.error('confirm-disconnect-btn not found in DOM');
+        } else {
+            confirmDisconnectBtn.addEventListener('click', async () => {
+            const dummyCookies = document.getElementById('dummy-instagram-cookies').value.trim();
+            
+            if (!dummyCookies) {
+                showResult('Please enter dummy Instagram cookies (account with 0 or fewer followers)', 'error');
+                return;
+            }
+            
+            showLoading(true, 'Disconnecting Instagram account');
+            
+            try {
+                // Use the disconnect_instagram endpoint
+                const response = await fetch('/disconnect_instagram', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ 
+                        dummy_cookies: dummyCookies
+                    })
+                });
+                
+                console.log('📡 Disconnect response status:', response.status);
+                
+                let data;
+                try {
+                    data = await response.json();
+                    console.log('📦 Disconnect response data:', JSON.stringify(data, null, 2));
+                } catch (parseError) {
+                    console.error('❌ Error parsing response:', parseError);
+                    showResult('Invalid response from server. Please check console for details.', 'error');
+                    showLoading(false);
+                    return;
+                }
+                
+                // For disconnect, success is indicated by:
+                // 1. HTTP 200 with success: true, OR
+                // 2. status_code 409 (Conflict - Instagram already connected elsewhere = effectively disconnected), OR
+                // 3. data.success === true, OR
+                // 4. redirected flag is true
+                const isSuccess = response.ok && data && data.success === true;
+                const is409Success = (data?.status_code === 409) || (response.status === 409);
+                const shouldTreatAsSuccess = isSuccess || 
+                                           is409Success ||
+                                           data?.redirected === true ||
+                                           (data?.success === true);
+                
+                console.log('🔍 Success check:', { 
+                    isSuccess, 
+                    is409Success, 
+                    shouldTreatAsSuccess,
+                    responseStatus: response.status,
+                    dataStatusCode: data?.status_code,
+                    dataSuccess: data?.success,
+                    dataRedirected: data?.redirected
+                });
+                
+                if (shouldTreatAsSuccess) {
+                    if (is409Success) {
+                        console.log('✅ Disconnect successful (409 - Instagram already disconnected/connected elsewhere)');
+                        showResult('Instagram disconnected successfully! Your original account is now available for reuse.', 'success');
+                    } else {
+                        console.log('✅ Disconnect successful - dummy account connected');
+                        showResult('Instagram account disconnected successfully! Your original account is now free.', 'success');
+                    }
+                    
+                    setTimeout(() => {
+                        // Show saved voucher information if available
+                        const savedVoucherCode = document.getElementById('saved-voucher-code');
+                        const savedVoucherValue = document.getElementById('saved-voucher-value');
+                        if (savedVoucherCode) {
+                            const code = voucherData?.voucher_code || data?.voucher_code || data?.coupon_code;
+                            savedVoucherCode.textContent = (code && code !== 'N/A' && code !== '-') ? code : '-';
+                        }
+                        if (savedVoucherValue) {
+                            const amount = voucherData?.voucher_amount || voucherData?.amount || data?.amount;
+                            if (amount && amount !== 'N/A' && amount !== '-') {
+                                // Format amount with ₹ symbol (remove if already present)
+                                let cleanAmount = amount.toString().trim();
+                                cleanAmount = cleanAmount.replace(/₹/g, '').trim();
+                                const numberMatch = cleanAmount.match(/(\d+)/);
+                                if (numberMatch) {
+                                    savedVoucherValue.textContent = '₹' + numberMatch[1];
+                                } else {
+                                    savedVoucherValue.textContent = `₹${cleanAmount}`;
+                                }
+                            } else {
+                                savedVoucherValue.textContent = '-';
+                            }
+                        }
+                        showSection('disconnection-success');
+                        
+                        // Auto-redirect to homepage after 5 seconds (as requested)
+                        setTimeout(async () => {
+                            // Clear server session FIRST
+                            await clearServerSession();
+                            
+                            // Reset to initial state
+                            document.getElementById('mobile-number').value = '';
+                            document.getElementById('instagram-cookies').value = '';
+                            document.getElementById('dummy-instagram-cookies').value = '';
+                            voucherData = null;
+                            currentMobileNumber = '';
+                            accountExists = false;
+                            userProfile = null;
+                            
+                            showSection('mobile');
+                            showResult('✨ Session cleared! Ready for new account.', 'success');
+                        }, 5000);
+                    }, 1500);
+                } else {
+                    // Extract error message from different possible locations
+                    let errorMessage = (
+                        data.error || 
+                        data.message || 
+                        (data.error_json && (data.error_json.detail || data.error_json.message)) ||
+                        'Failed to disconnect Instagram'
+                    );
+                    
+                    if (typeof errorMessage === 'object') {
+                        errorMessage = errorMessage.detail || errorMessage.message || JSON.stringify(errorMessage);
+                    }
+                    
+                    console.error('❌ Disconnect failed:', errorMessage);
+                    console.error('❌ Full error data:', data);
+                    showResult(errorMessage, 'error');
+                }
+            } catch (error) {
+                console.error('❌ Network error:', error);
+                showResult('Network error: ' + error.message + '. Please check console for details.', 'error');
+            } finally {
+                showLoading(false);
+            }
+        });
+        }
+        
+        // Cancel disconnection
+        const cancelDisconnectBtn = document.getElementById('cancel-disconnect-btn');
+        if (cancelDisconnectBtn) {
+            cancelDisconnectBtn.addEventListener('click', function() {
+                showSection('voucher');
+            });
+        }
+        
+        // Finish process - redirects to homepage after disconnect
+        const finishBtn = document.getElementById('finish-btn');
+        if (finishBtn) {
+            finishBtn.addEventListener('click', async function() {
+                // Clear server session FIRST
+                await clearServerSession();
+                
+                // Reset to initial state
+                document.getElementById('mobile-number').value = '';
+                document.getElementById('otp').value = '';
+                const instagramCodeInput = document.getElementById('instagram-code');
+                if (instagramCodeInput) instagramCodeInput.value = '';
+                document.getElementById('instagram-cookies').value = '';
+                document.getElementById('dummy-instagram-cookies').value = '';
+                
+                // Clear client-side session data
+                voucherData = null;
+                currentMobileNumber = '';
+                accountExists = false;
+                userProfile = null;
+                
+                // Hide all sections and show mobile section
+                showSection('mobile');
+                
+                // Show success message
+                showResult('✨ Session cleared! Ready for new account.', 'success');
+            });
+        }
+        
+        // Clear server session helper function
+        async function clearServerSession() {
+            try {
+                console.log('🗑️  Clearing server session...');
+                const response = await fetch('/clear_session', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({}) // Send empty object to satisfy Fastify
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    console.log('✅ Server session cleared successfully');
+                    return true;
+                } else {
+                    console.error('⚠️  Failed to clear server session:', data.error);
+                    return false;
+                }
+            } catch (error) {
+                console.error('❌ Error clearing server session:', error);
+                return false;
+            }
+        }
+        
+        // Setup disconnect button handler - MUST be set up immediately
+        // Use event delegation to catch clicks even when button is in hidden section
+        (function setupDisconnectHandler() {
+            console.log('🔧 Setting up disconnect button handler...');
+            
+            document.addEventListener('click', function(e) {
+                // Check multiple ways to find the button
+                const target = e.target;
+                let btn = null;
+                
+                // Check if clicked element is the button
+                if (target.id === 'disconnect-instagram-btn') {
+                    btn = target;
+                }
+                // Check if clicked element is inside the button (like icon or text)
+                else if (target.closest && target.closest('#disconnect-instagram-btn')) {
+                    btn = target.closest('#disconnect-instagram-btn');
+                }
+                // Check parent
+                else if (target.parentElement && target.parentElement.id === 'disconnect-instagram-btn') {
+                    btn = target.parentElement;
+                }
+                
+                if (btn) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    console.log('✅ Disconnect button clicked - showing disconnect section');
+                    console.log('Button element:', btn);
+                    console.log('Current section:', currentState);
+                    
+                    // Ensure the disconnect section exists
+                    const disconnectSection = document.getElementById('disconnect-section');
+                    if (!disconnectSection) {
+                        console.error('❌ Disconnect section not found in DOM');
+                        showResult('Error: Disconnect section not found. Please refresh the page.', 'error');
+                        return false;
+                    }
+                    
+                    try {
+                        showSection('disconnect');
+                        console.log('✅ showSection("disconnect") called successfully');
+                        console.log('New section:', currentState);
+                        
+                        // Double-check that section is visible
+                        setTimeout(() => {
+                            if (disconnectSection.classList.contains('hidden')) {
+                                console.warn('⚠️ Disconnect section still hidden, forcing show...');
+                                disconnectSection.classList.remove('hidden');
+                                // Hide all other sections
+                                document.querySelectorAll('.section, [id$="-section"]').forEach(section => {
+                                    if (section.id !== 'disconnect-section') {
+                                        section.classList.add('hidden');
+                                    }
+                                });
+                            }
+                        }, 100);
+                    } catch (err) {
+                        console.error('❌ Error in showSection:', err);
+                        showResult('Error showing disconnect section: ' + err.message, 'error');
+                    }
+                    return false;
+                }
+            }, true);
+            
+            console.log('✅ Disconnect button handler registered');
+        })();
+        
+        // Smart auto-clear: Detect browser refresh/reload and clear session automatically
+        async function smartSessionManager() {
+            // Check if this is a page refresh/reload (not navigation within app)
+            const navigation = performance.getEntriesByType('navigation')[0];
+            
+            if (navigation && navigation.type === 'reload') {
+                console.log('🔄 Browser refresh detected - clearing session automatically');
+                await clearServerSession();
+                
+                // Clear all form fields
+                document.getElementById('mobile-number').value = '';
+                document.getElementById('otp').value = '';
+                const instagramCodeInput = document.getElementById('instagram-code');
+                if (instagramCodeInput) instagramCodeInput.value = '';
+                document.getElementById('instagram-cookies').value = '';
+                document.getElementById('dummy-instagram-cookies').value = '';
+                
+                // Clear client-side data
+                voucherData = null;
+                currentMobileNumber = '';
+                accountExists = false;
+                userProfile = null;
+                
+                console.log('✅ Session auto-cleared on refresh');
+            } else {
+                console.log('ℹ️  Normal page load - session maintained');
+            }
+        }
+        
+        // Initialize when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', async function() {
+                await smartSessionManager(); // Auto-clear on refresh
+                showSection('mobile');
+                setupInstagramCookieConnection();
+            });
+        } else {
+            // DOM is already loaded
+            (async () => {
+                await smartSessionManager(); // Auto-clear on refresh
+                showSection('mobile');
+                setupInstagramCookieConnection();
+            })();
+        }
+    </script>
+</body>
+</html>

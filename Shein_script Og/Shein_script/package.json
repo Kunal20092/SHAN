@@ -1,0 +1,35 @@
+{
+  "name": "shein-instagram-automation",
+  "version": "1.0.0",
+  "description": "Shein Creator Account & Instagram Professional Account Automation - Node.js Migration",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
+  },
+  "keywords": [
+    "shein",
+    "instagram",
+    "automation",
+    "puppeteer"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "fastify": "^4.25.2",
+    "@fastify/static": "^6.12.0",
+    "@fastify/cookie": "^9.2.0",
+    "@fastify/session": "^10.7.0",
+    "puppeteer": "^21.7.0",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
+    "otplib": "^12.0.1",
+    "axios": "^1.6.5",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.3"
+  }
+}
+

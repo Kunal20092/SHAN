@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Account Processor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* Prevent unwanted text selection while allowing it in inputs */
+        body {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            cursor: default;
+            background: linear-gradient(135deg, #f0f4f8, #e2e8f0);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        input, textarea, [contenteditable] {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+            cursor: text;
+        }
+        
+        button, a, [onclick] {
+            cursor: pointer;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #8b5cf6, #ec4899, #f59e0b);
+        }
+        
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #1e293b;
+            margin-bottom: 8px;
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+        
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 25px;
+            font-size: 15px;
+            font-weight: 400;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #334155;
+            font-size: 14px;
+        }
+        
+        label i {
+            margin-right: 6px;
+            color: #8b5cf6;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.25s ease;
+            background: #f8fafc;
+            font-family: 'Inter', monospace;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+            min-height: 130px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.25s ease;
+            background: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+        
+        .help-text {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+        
+        .help-text i {
+            margin-right: 4px;
+            color: #8b5cf6;
+        }
+        
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+            background: white;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.15);
+            background: white;
+        }
+        
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #8b5cf6;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            margin-top: 8px;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 4px 6px rgba(139, 92, 246, 0.2);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        button:hover {
+            background: #7c3aed;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(139, 92, 246, 0.25);
+        }
+        
+        button:disabled {
+            background: #c7d2fe;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        button i {
+            font-size: 14px;
+        }
+        
+        .secondary-btn {
+            background: #f1f5f9;
+            color: #475569;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .secondary-btn:hover {
+            background: #e2e8f0;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.08);
+        }
+        
+        .result {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            display: none;
+            font-size: 13px;
+            text-align: center;
+            line-height: 1.5;
+        }
+        
+        .success {
+            background-color: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+        
+        .error {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+        
+        .info {
+            background-color: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #bfdbfe;
+        }
+        
+        .warning {
+            background-color: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fde68a;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 16px 0;
+        }
+        
+        .spinner {
+            border: 3px solid rgba(102, 126, 234, 0.2);
+            border-radius: 50%;
+            border-top: 3px solid #667eea;
+            width: 28px;
+            height: 28px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 12px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Loading progress enhancement */
+        .loading-progress {
+            font-size: 13px;
+            color: #8b5cf6;
+            font-weight: 500;
+            margin-top: 8px;
+        }
+        
+        .loading-dots::after {
+            content: '';
+            animation: loadingDots 1.5s infinite;
+        }
+        
+        @keyframes loadingDots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+        
+        /* Progress bar for conversion */
+        .conversion-progress {
+            margin: 20px 0;
+            display: none;
+        }
+        
+        .conversion-progress.active {
+            display: block;
+        }
+        
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 12px;
+            position: relative;
+        }
+        
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #8b5cf6 0%, #7c3aed 50%, #8b5cf6 100%);
+            background-size: 200% 100%;
+            border-radius: 10px;
+            animation: progressShimmer 2s ease-in-out infinite;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+        
+        @keyframes progressShimmer {
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -200% 0;
+            }
+        }
+        
+        .conversion-status {
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: #8b5cf6;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .conversion-status i {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .tab-navigation {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 25px;
+            background: #f1f5f9;
+            border-radius: 12px;
+            padding: 5px;
+            position: relative;
+        }
+        
+        .tab-button {
+            flex: 1;
+            padding: 10px 18px;
+            background: transparent;
+            border: none;
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: 'Inter', sans-serif;
+            border-radius: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .tab-button:hover {
+            color: #8b5cf6;
+        }
+        
+        .tab-button.active {
+            color: white;
+            background: #8b5cf6;
+            box-shadow: 0 2px 8px rgba(139, 92, 246, 0.3);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+            margin: 22px 0 14px;
+            text-align: left;
+        }
+        
+        .summary {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 18px;
+            text-align: left;
+            border: 1px solid #e2e8f0;
+            margin: 20px 0;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+        
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+        
+        .summary-label {
+            font-weight: 500;
+            color: #334155;
+        }
+        
+        .summary-value {
+            font-weight: 600;
+        }
+        
+        .success-value {
+            color: #10b981;
+        }
+        
+        .error-value {
+            color: #ef4444;
+        }
+        
+        .neutral-value {
+            color: #64748b;
+        }
+        
+        .account-status {
+            margin: 10px 0;
+            padding: 12px;
+            border-radius: 10px;
+            font-family: 'Inter', monospace;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .account-success {
+            background-color: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+        
+        .account-failed {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+        
+        .account-warning {
+            background-color: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fde68a;
+        }
+        
+        .status-icon {
+            margin-right: 10px;
+            font-size: 16px;
+        }
+        
+        .copy-btn {
+            background: #8b5cf6;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 15px;
+            box-shadow: 0 4px 6px rgba(139, 92, 246, 0.2);
+        }
+        
+        .copy-btn:hover {
+            background: #7c3aed;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(139, 92, 246, 0.25);
+        }
+        
+        .copy-btn.copied {
+            background: #10b981;
+        }
+        
+        /* Copy tooltip */
+        .copy-tooltip {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-8px);
+            background: #166534;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            white-space: nowrap;
+            pointer-events: none;
+            opacity: 0;
+            animation: tooltipFadeIn 0.2s ease-out forwards;
+            z-index: 1000;
+        }
+        
+        .copy-tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 5px solid transparent;
+            border-top-color: #166534;
+        }
+        
+        @keyframes tooltipFadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-4px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(-8px);
+            }
+        }
+        
+        .cookies-display {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 14px;
+            text-align: left;
+            border: 1px solid #e2e8f0;
+            margin: 16px 0;
+            font-family: 'Inter', monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+            word-break: break-all;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .footer {
+            margin-top: 20px;
+            color: #94a3b8;
+            font-size: 11px;
+            font-weight: 400;
+        }
+        
+        .footer a {
+            color: #8b5cf6;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Smooth animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .tab-content {
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        /* Mobile responsiveness */
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+            
+            .container {
+                padding: 24px 20px;
+                border-radius: 16px;
+            }
+            
+            h1 {
+                font-size: 22px;
+            }
+            
+            .subtitle {
+                font-size: 14px;
+            }
+            
+            .tab-button {
+                padding: 10px 16px;
+                font-size: 13px;
+                min-height: 40px;
+            }
+            
+            textarea {
+                min-height: 120px;
+                font-size: 16px;
+                padding: 16px;
+            }
+            
+            input[type="text"] {
+                padding: 16px;
+                font-size: 16px;
+                min-height: 48px;
+            }
+            
+            button {
+                padding: 16px;
+                font-size: 15px;
+                min-height: 48px;
+            }
+            
+            .form-group {
+                margin-bottom: 20px;
+            }
+            
+            .copy-btn {
+                padding: 12px 16px;
+                font-size: 14px;
+                min-height: 44px;
+            }
+        }
+        
+        /* Ensure no horizontal scroll */
+        * {
+            max-width: 100%;
+        }
+        
+        /* Tablet responsiveness */
+        @media (max-width: 768px) {
+            .form-group {
+                margin-bottom: 18px;
+            }
+            
+            .summary {
+                padding: 16px;
+                margin: 16px 0;
+            }
+            
+            .account-progress-item {
+                padding: 12px;
+                margin: 8px 0;
+            }
+        }
+        
+        .processing-container {
+            text-align: left;
+        }
+        
+        .account-progress-item {
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s ease;
+        }
+        
+        .account-progress-item:hover {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .account-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .account-status-text {
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="mainContainer">
+        <h1>Instagram Processor</h1>
+        <p class="subtitle">Process up to 5 Instagram accounts</p>
+        
+        <div class="tab-navigation">
+            <button class="tab-button active" onclick="switchTab('full')">Full Process</button>
+            <button class="tab-button" onclick="switchTab('convert')">Convert to Professional</button>
+        </div>
+        
+        <!-- Full Process Tab -->
+        <div id="fullProcessTab" class="tab-content active">
+            <div class="form-group" id="inputSection">
+            <label for="manualAccounts">
+                <i class="fas fa-users"></i> Instagram Accounts (max 5)
+            </label>
+            <textarea id="manualAccounts" placeholder="Enter account credentials (one per line):&#10;&#10;Format: login;password;2fa: username password totp_secret&#10;OR: login;password;chave2fa: username password totp_secret&#10;&#10;Example:&#10;login;password;2fa: username123 password123 TOTP_SECRET"></textarea>
+            <p class="help-text">
+                <i class="fas fa-info-circle"></i> Paste Instagram account credentials. Supports both 2fa and chave2fa formats.
+            </p>
+        </div>
+        <button id="processManualButton">
+            <i class="fas fa-play"></i> Process Accounts
+        </button>
+        
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p id="loadingMessage">Processing accounts<span class="loading-dots"></span></p>
+            <p class="loading-progress" id="loadingProgress"></p>
+        </div>
+        
+        <div class="result" id="result"></div>
+        
+        <div id="processingSection" class="hidden">
+            <div class="section-title">Processing Accounts</div>
+            <div id="accountProgressList"></div>
+        </div>
+        
+        <div class="summary hidden" id="summarySection">
+            <div class="section-title">Processing Summary</div>
+            
+            <div class="summary-item">
+                <span class="summary-label">Total Accounts:</span>
+                <span class="summary-value neutral-value" id="totalAccounts">0</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Successful Processes:</span>
+                <span class="summary-value success-value" id="successfulCookies">0</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Failed Processes:</span>
+                <span class="summary-value error-value" id="failedCookies">0</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Successful Conversions:</span>
+                <span class="summary-value success-value" id="successfulConversions">0</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Failed Conversions:</span>
+                <span class="summary-value error-value" id="failedConversions">0</span>
+            </div>
+        </div>
+        
+        <div id="cookiesSection" class="hidden">
+            <div class="section-title">Account Cookies</div>
+            <div class="cookies-display" id="cookiesDisplay"></div>
+            <button id="copyCookiesButton" class="copy-btn">
+                <i class="fas fa-copy"></i> Copy Cookies
+            </button>
+        </div>
+        
+        </div>
+        <!-- End Full Process Tab -->
+        
+        <!-- Convert to Professional Tab -->
+        <div id="convertTab" class="tab-content">
+            <div id="convertInputSection">
+                <div class="form-group">
+                    <label for="usernameInput">
+                        <i class="fas fa-user"></i> Instagram Username
+                    </label>
+                    <input type="text" id="usernameInput" placeholder="Enter Instagram username (e.g., your_username)" />
+                    <p class="help-text">
+                        <i class="fas fa-info-circle"></i> The Instagram account username you want to convert
+                    </p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cookiesInput">
+                        <i class="fas fa-cookie-bite"></i> Instagram Account Cookies
+                    </label>
+                    <textarea id="cookiesInput" autocomplete="off" placeholder="Paste Instagram cookies in any format:&#10;&#10;Raw format: sessionid=XXX; csrftoken=XXX; ds_user_id=XXX&#10;JSON format: {&quot;sessionid&quot;: &quot;XXX&quot;, ...}&#10;Username wrapper: &quot;username&quot;: { &quot;cookies&quot;: {...} }&#10;Multi-line: sessionid=XXX&#10;           csrftoken=XXX&#10;           ds_user_id=XXX"></textarea>
+                    <p class="help-text">
+                        <i class="fas fa-key"></i> Required cookies: <strong>sessionid</strong>, <strong>csrftoken</strong>, <strong>ds_user_id</strong>. ✨ All formats auto-detected!
+                    </p>
+                </div>
+                
+                <button id="convertButton" onclick="convertWithCookies()">
+                    <i class="fas fa-arrow-right"></i> Convert to Professional
+                </button>
+            </div>
+            
+            <div id="convertProgress" class="conversion-progress">
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="progressBarFill"></div>
+                </div>
+                <div class="conversion-status">
+                    <i class="fas fa-sync-alt fa-spin"></i>
+                    <span id="convertStatusText">Converting to Professional Account...</span>
+                </div>
+            </div>
+            
+            <div id="convertResult" class="result" style="display: none;"></div>
+        </div>
+        <!-- End Convert to Professional Tab -->
+        
+        <div class="footer">
+            cooked by <a href="https://x.com/cookedxbt" target="_blank">@cookedxBt</a>
+        </div>
+    </div>
+
+    <script>
+        // DOM elements
+        const mainContainer = document.getElementById('mainContainer');
+        const inputSection = document.getElementById('inputSection');
+        const processManualButton = document.getElementById('processManualButton');
+        const loading = document.getElementById('loading');
+        const loadingMessage = document.getElementById('loadingMessage');
+        const result = document.getElementById('result');
+        const processingSection = document.getElementById('processingSection');
+        const summarySection = document.getElementById('summarySection');
+        const totalAccounts = document.getElementById('totalAccounts');
+        const successfulCookies = document.getElementById('successfulCookies');
+        const failedCookies = document.getElementById('failedCookies');
+        const successfulConversions = document.getElementById('successfulConversions');
+        const failedConversions = document.getElementById('failedConversions');
+        const accountProgressList = document.getElementById('accountProgressList');
+        const cookiesSection = document.getElementById('cookiesSection');
+        const cookiesDisplay = document.getElementById('cookiesDisplay');
+        const copyCookiesButton = document.getElementById('copyCookiesButton');
+        
+        // Variables to store processing results
+        let processingResults = null;
+        let accountProgressElements = {};
+        let accountCookies = {}; // Store cookies for each account
+        
+        // Function to show loading indicator
+        function showLoading() {
+            loading.style.display = 'block';
+        }
+        
+        // Function to hide loading indicator
+        function hideLoading() {
+            loading.style.display = 'none';
+        }
+        
+        // Function to show result message
+        function showResult(message, type) {
+            result.textContent = message;
+            result.className = 'result ' + type;
+            result.style.display = 'block';
+            
+            // Auto-hide success messages after 5 seconds
+            if (type === 'success') {
+                setTimeout(() => {
+                    result.style.display = 'none';
+                }, 5000);
+            }
+        }
+        
+        // Function to update loading message
+        function updateLoadingMessage(message, progress = '') {
+            const loadingProgress = document.getElementById('loadingProgress');
+            
+            // Add dots animation
+            const parts = message.split('...');
+            if (parts.length > 1) {
+                loadingMessage.innerHTML = parts[0] + '<span class="loading-dots"></span>';
+            } else {
+                loadingMessage.innerHTML = message + '<span class="loading-dots"></span>';
+            }
+            
+            // Update progress if provided
+            if (loadingProgress) {
+                loadingProgress.textContent = progress;
+            }
+        }
+        
+        // Function to create account progress element
+        function createAccountProgressElement(username, index) {
+            const progressDiv = document.createElement('div');
+            progressDiv.className = 'account-progress-item';
+            progressDiv.id = `account-${index}-progress`;
+            progressDiv.innerHTML = `
+                <div class="account-header">
+                    <span>Account ${index + 1}: ${username}</span>
+                    <span id="account-${index}-status">🔄 Processing...</span>
+                </div>
+                <div class="account-status-text" id="account-${index}-details">Processing account...</div>
+            `;
+            
+            accountProgressList.appendChild(progressDiv);
+            accountProgressElements[username] = {
+                element: progressDiv,
+                status: progressDiv.querySelector(`#account-${index}-status`),
+                details: progressDiv.querySelector(`#account-${index}-details`)
+            };
+        }
+        
+        // Function to update account progress
+        function updateAccountProgress(username, status, details) {
+            if (accountProgressElements[username]) {
+                const progressElement = accountProgressElements[username];
+                
+                // Update status text and icon
+                progressElement.status.innerHTML = status;
+                
+                // Update details
+                if (details) {
+                    progressElement.details.textContent = details;
+                }
+                
+                // Update styling based on status
+                if (status.includes('✅')) {
+                    progressElement.element.style.borderColor = '#bbf7d0';
+                    progressElement.element.style.backgroundColor = '#dcfce7';
+                } else if (status.includes('❌')) {
+                    progressElement.element.style.borderColor = '#fecaca';
+                    progressElement.element.style.backgroundColor = '#fee2e2';
+                } else {
+                    progressElement.element.style.borderColor = '#fde68a';
+                    progressElement.element.style.backgroundColor = '#fef3c7';
+                }
+            }
+        }
+        
+        // Function to store account cookies
+        function storeAccountCookies(username, cookies) {
+            accountCookies[username] = cookies;
+        }
+        
+        // Function to generate cookies text
+        function generateCookiesText() {
+            let cookiesText = '';
+            for (const [username, cookies] of Object.entries(accountCookies)) {
+                if (cookies) {
+                    cookiesText += `=== ${username} ===\n`;
+                    for (const [name, value] of Object.entries(cookies)) {
+                        cookiesText += `${name}=${value}\n`;
+                    }
+                    cookiesText += '\n';
+                }
+            }
+            return cookiesText.trim();
+        }
+        
+        // Function to copy cookies
+        function copyCookies() {
+            const cookiesText = generateCookiesText();
+            if (cookiesText) {
+                navigator.clipboard.writeText(cookiesText).then(() => {
+                    const btn = copyCookiesButton;
+                    const originalHTML = btn.innerHTML;
+                    
+                    // Show tooltip
+                    showCopyTooltip(btn);
+                    
+                    btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                    btn.classList.add('copied');
+                    
+                    setTimeout(() => {
+                        btn.innerHTML = originalHTML;
+                        btn.classList.remove('copied');
+                    }, 2000);
+                });
+            }
+        }
+        
+        // Show copy tooltip
+        function showCopyTooltip(button) {
+            // Remove any existing tooltips
+            const existingTooltip = button.querySelector('.copy-tooltip');
+            if (existingTooltip) {
+                existingTooltip.remove();
+            }
+            
+            // Create tooltip
+            const tooltip = document.createElement('div');
+            tooltip.className = 'copy-tooltip';
+            tooltip.textContent = 'Copied!';
+            
+            // Position relative to button
+            button.style.position = 'relative';
+            button.appendChild(tooltip);
+            
+            // Remove after 2 seconds
+            setTimeout(() => {
+                tooltip.remove();
+            }, 2000);
+        }
+        
+        // Function to process manual accounts
+        async function processManual() {
+            const accountsText = document.getElementById('manualAccounts').value.trim();
+            
+            if (!accountsText) {
+                showResult('Please enter Instagram accounts', 'error');
+                return;
+            }
+            
+            // Split into lines and limit to 5 accounts
+            const lines = accountsText.split('\n').filter(line => line.trim() !== '');
+            if (lines.length > 5) {
+                showResult('Maximum 5 accounts allowed. You entered ' + lines.length + ' accounts.', 'error');
+                return;
+            }
+            
+            // Parse accounts to get usernames (supports both 2fa and chave2fa)
+            const accounts = [];
+            lines.forEach(line => {
+                // Remove both possible prefixes
+                let credsPart = line.replace('login;password;chave2fa:', '').replace('login;password;2fa:', '').trim();
+                const parts = credsPart.split(' ');
+                if (parts.length >= 1 && parts[0]) {
+                    accounts.push({
+                        username: parts[0],
+                        password: parts[1] || '',
+                        totp_secret: parts[2] || ''
+                    });
+                }
+            });
+            
+            if (accounts.length === 0) {
+                showResult('No valid accounts found', 'error');
+                return;
+            }
+            
+            // Reset progress elements and cookies
+            accountProgressElements = {};
+            accountCookies = {};
+            accountProgressList.innerHTML = '';
+            processingSection.classList.remove('hidden');
+            
+            // Create progress elements for each account
+            accounts.forEach((account, index) => {
+                createAccountProgressElement(account.username, index);
+            });
+            
+            // Hide input section and process button
+            inputSection.classList.add('hidden');
+            processManualButton.classList.add('hidden');
+            
+            showLoading();
+            updateLoadingMessage(`Processing accounts`, `This may take a few minutes per account`);
+            
+            try {
+                const response = await fetch('/process_instagram_accounts_full_automation', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        method: 'manual',
+                        content: accountsText
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    processingResults = data;
+                    displayResults(data);
+                } else {
+                    showResult('Error processing accounts: ' + (data.error || 'Unknown error'), 'error');
+                    // Show error state for all accounts
+                    accounts.forEach(account => {
+                        updateAccountProgress(account.username, '❌ Error', 'Failed to process account');
+                    });
+                }
+            } catch (error) {
+                showResult('Network error: ' + error.message, 'error');
+                // Show error state for all accounts
+                accounts.forEach(account => {
+                    updateAccountProgress(account.username, '❌ Error', 'Network error occurred');
+                });
+            } finally {
+                hideLoading();
+            }
+        }
+        
+        // Function to add retry conversion button for failed conversions with saved cookies
+        function addRetryConversionButton(username) {
+            // Find the progress element for this account
+            const progressEl = accountProgressElements[username];
+            if (!progressEl || !progressEl.element) return;
+            
+            // Check if button already exists
+            if (progressEl.element.querySelector('.retry-conversion-btn')) return;
+            
+            // Create retry button
+            const retryBtn = document.createElement('button');
+            retryBtn.className = 'retry-conversion-btn';
+            retryBtn.innerHTML = '<i class="fas fa-redo"></i> Retry Conversion Only';
+            retryBtn.style.cssText = `
+                margin-top: 8px;
+                padding: 8px 16px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                border: none;
+                border-radius: 6px;
+                cursor: pointer;
+                font-size: 13px;
+                font-weight: 500;
+                transition: all 0.3s ease;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+            `;
+            
+            retryBtn.addEventListener('mouseenter', () => {
+                retryBtn.style.transform = 'translateY(-2px)';
+                retryBtn.style.boxShadow = '0 4px 12px rgba(102, 126, 234, 0.4)';
+            });
+            
+            retryBtn.addEventListener('mouseleave', () => {
+                retryBtn.style.transform = 'translateY(0)';
+                retryBtn.style.boxShadow = 'none';
+            });
+            
+            // Add click handler
+            retryBtn.addEventListener('click', async () => {
+                retryBtn.disabled = true;
+                retryBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Retrying...';
+                
+                try {
+                    const response = await fetch('/retry_professional_conversion', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ username: username })
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (response.ok && result.success) {
+                        updateAccountProgress(username, '✅ Success', 'Professional conversion completed');
+                        retryBtn.remove();
+                        showResult(`✅ Successfully converted ${username} to professional account!`, 'success');
+                    } else {
+                        showResult(`❌ Retry failed: ${result.error || 'Unknown error'}`, 'error');
+                        retryBtn.disabled = false;
+                        retryBtn.innerHTML = '<i class="fas fa-redo"></i> Retry Conversion Only';
+                    }
+                } catch (error) {
+                    showResult(`❌ Error: ${error.message}`, 'error');
+                    retryBtn.disabled = false;
+                    retryBtn.innerHTML = '<i class="fas fa-redo"></i> Retry Conversion Only';
+                }
+            });
+            
+            // Add button to progress element
+            const detailsEl = progressEl.element.querySelector('.account-status-text') || progressEl.details;
+            if (detailsEl && detailsEl.parentElement) {
+                detailsEl.parentElement.appendChild(retryBtn);
+            } else if (progressEl.element) {
+                progressEl.element.appendChild(retryBtn);
+            }
+        }
+        
+        // Function to display processing results
+        function displayResults(data) {
+            // Update summary section
+            totalAccounts.textContent = data.total_accounts || 0;
+            successfulCookies.textContent = data.successful_accounts || 0;
+            failedCookies.textContent = data.failed_accounts || 0;
+            successfulConversions.textContent = data.successful_accounts || 0;
+            failedConversions.textContent = data.failed_accounts || 0;
+            
+            // Show successful accounts section if any
+            if (data.successful_accounts > 0) {
+                if (data.accounts) {
+                    data.accounts.filter(account => account.success).forEach(account => {
+                        // Update progress element
+                        updateAccountProgress(account.username, '✅ Success', 'Successfully processed');
+                        // Store cookies if available
+                        if (account.cookies) {
+                            storeAccountCookies(account.username, account.cookies);
+                        }
+                    });
+                }
+            }
+            
+            // Show failed accounts section if any
+            if (data.failed_accounts > 0) {
+                if (data.accounts) {
+                    data.accounts.filter(account => !account.success).forEach(account => {
+                        const errorMessage = account.error || account.status || 'Failed to process account';
+                        // Update progress element
+                        updateAccountProgress(account.username, '❌ Failed', errorMessage);
+                        
+                        // IMPORTANT: Store cookies even for failed accounts if they exist
+                        // This allows users to use cookies manually even if conversion failed
+                        if (account.cookies) {
+                            console.log(`Storing cookies for failed account: ${account.username}`);
+                            storeAccountCookies(account.username, account.cookies);
+                        }
+                        
+                        // If cookies were saved but conversion failed, add retry button
+                        if (account.can_retry_conversion || account.cookies_saved) {
+                            addRetryConversionButton(account.username);
+                        }
+                    });
+                }
+            }
+            
+            // Show cookies section if we have cookies
+            const cookiesText = generateCookiesText();
+            if (cookiesText) {
+                cookiesDisplay.textContent = cookiesText;
+                cookiesSection.classList.remove('hidden');
+            }
+            
+            // Show summary section
+            summarySection.classList.remove('hidden');
+            
+            // Show result message
+            if (data.failed_accounts === 0) {
+                showResult(`Processing complete! All ${data.total_accounts} accounts were processed successfully.`, 'success');
+            } else {
+                showResult(`Processing complete with issues. Check the summary below for details.`, 'warning');
+            }
+        }
+        
+        // Tab switching function
+        function switchTab(tab) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+            
+            // Show selected tab
+            if (tab === 'full') {
+                document.getElementById('fullProcessTab').classList.add('active');
+                document.querySelectorAll('.tab-button')[0].classList.add('active');
+            } else if (tab === 'convert') {
+                document.getElementById('convertTab').classList.add('active');
+                document.querySelectorAll('.tab-button')[1].classList.add('active');
+            }
+        }
+        
+        // Convert to Professional with Cookies
+        async function convertWithCookies() {
+            const username = document.getElementById('usernameInput').value.trim();
+            const cookiesInput = document.getElementById('cookiesInput').value.trim();
+            const convertButton = document.getElementById('convertButton');
+            const convertProgress = document.getElementById('convertProgress');
+            const progressBarFill = document.getElementById('progressBarFill');
+            const convertStatusText = document.getElementById('convertStatusText');
+            const convertResult = document.getElementById('convertResult');
+            
+            if (!username) {
+                showConvertResult('Please enter Instagram username', 'error');
+                return;
+            }
+            
+            if (!cookiesInput) {
+                showConvertResult('Please paste your Instagram cookies', 'error');
+                return;
+            }
+            
+            // Disable button and show progress bar
+            convertButton.disabled = true;
+            convertProgress.classList.add('active');
+            convertResult.style.display = 'none';
+            
+            // Reset and animate progress bar
+            progressBarFill.style.width = '0%';
+            convertStatusText.innerHTML = 'Converting to Professional Account<span class="loading-dots"></span>';
+            
+            // Simulate progress animation
+            let progress = 0;
+            const progressInterval = setInterval(() => {
+                if (progress < 90) {
+                    progress += Math.random() * 15;
+                    if (progress > 90) progress = 90;
+                    progressBarFill.style.width = progress + '%';
+                }
+            }, 300);
+            
+            try {
+                const response = await fetch('/convert_to_professional_with_cookies', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        cookies: cookiesInput
+                    })
+                });
+                
+                // Complete the progress bar
+                clearInterval(progressInterval);
+                progressBarFill.style.width = '100%';
+                
+                const result = await response.json();
+                
+                if (response.ok && result.success) {
+                    convertStatusText.textContent = '✅ Conversion Successful!';
+                    setTimeout(() => {
+                        convertProgress.classList.remove('active');
+                        showConvertResult(`✅ Successfully converted ${username} to professional account!`, 'success');
+                    }, 500);
+                } else {
+                    convertStatusText.textContent = '❌ Conversion Failed';
+                    setTimeout(() => {
+                        convertProgress.classList.remove('active');
+                        showConvertResult(`❌ Conversion failed: ${result.error || 'Unknown error'}`, 'error');
+                    }, 500);
+                }
+            } catch (error) {
+                clearInterval(progressInterval);
+                progressBarFill.style.width = '100%';
+                convertStatusText.textContent = '❌ Error Occurred';
+                setTimeout(() => {
+                    convertProgress.classList.remove('active');
+                    showConvertResult(`❌ Error: ${error.message}`, 'error');
+                }, 500);
+            } finally {
+                convertButton.disabled = false;
+            }
+        }
+        
+        function showConvertResult(message, type) {
+            const convertResult = document.getElementById('convertResult');
+            convertResult.textContent = message;
+            convertResult.className = 'result ' + type;
+            convertResult.style.display = 'block';
+        }
+        
+        // Event listeners
+        processManualButton.addEventListener('click', processManual);
+        copyCookiesButton.addEventListener('click', copyCookies);
+        
+        // Allow Ctrl+Enter to trigger processing
+        document.getElementById('manualAccounts').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && e.ctrlKey) {
+                processManual();
+            }
+        });
+        
+        // Auto-focus on inputs when switching tabs
+        function switchTab(tab) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+            
+            // Show selected tab
+            if (tab === 'full') {
+                document.getElementById('fullProcessTab').classList.add('active');
+                document.querySelectorAll('.tab-button')[0].classList.add('active');
+                // Auto-focus textarea
+                setTimeout(() => {
+                    const textarea = document.getElementById('manualAccounts');
+                    if (textarea) textarea.focus();
+                }, 100);
+            } else if (tab === 'convert') {
+                document.getElementById('convertTab').classList.add('active');
+                document.querySelectorAll('.tab-button')[1].classList.add('active');
+                // Auto-focus username input
+                setTimeout(() => {
+                    const usernameInput = document.getElementById('usernameInput');
+                    if (usernameInput) usernameInput.focus();
+                }, 100);
+            }
+        }
+    </script>
+</body>
+</html>
